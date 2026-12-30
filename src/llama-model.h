@@ -1127,6 +1127,7 @@ struct llama_model {
 
     // optional, runs after the scale pass
     virtual void post_arch_tensors(llama_model_loader &) {}
+    virtual bool shares_layer_weights() const { return false; }
 
 protected:
     // attention KV cache of the default memory, with SWA when the model uses it
